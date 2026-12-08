@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Shooting Game</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="gameContainer">
+        <canvas id="gameCanvas"></canvas>
+        <div id="hud">
+            <div class="hud-item">
+                <span class="hud-label">Health:</span>
+                <div class="health-bar">
+                    <div id="healthBar" class="health-bar-fill"></div>
+                </div>
+                <span id="healthText" class="hud-value">100</span>
+            </div>
+            <div class="hud-item">
+                <span class="hud-label">Ammo:</span>
+                <span id="ammoText" class="hud-value">30 / 120</span>
+            </div>
+            <div class="hud-item">
+                <span class="hud-label">Enemies:</span>
+                <span id="enemiesText" class="hud-value">0</span>
+            </div>
+            <div class="hud-item">
+                <span class="hud-label">Wave:</span>
+                <span id="waveText" class="hud-value">1</span>
+            </div>
+            <div class="hud-item">
+                <span class="hud-label">Score:</span>
+                <span id="scoreText" class="hud-value">0</span>
+            </div>
+        </div>
+        <div id="crosshair"></div>
+        <div id="startScreen" class="screen">
+            <h1>3D Shooting Game</h1>
+            <p>Controls:</p>
+            <ul>
+                <li>WASD - Move</li>
+                <li>Mouse - Look around</li>
+                <li>Left Click - Shoot</li>
+                <li>R - Reload</li>
+                <li>Space - Jump</li>
+            </ul>
+            <button id="startButton">Start Game</button>
+        </div>
+        <div id="gameOverScreen" class="screen hidden">
+            <h1>Game Over</h1>
+            <p>Final Score: <span id="finalScore">0</span></p>
+            <p>Wave Reached: <span id="finalWave">0</span></p>
+            <button id="restartButton">Play Again</button>
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
+
