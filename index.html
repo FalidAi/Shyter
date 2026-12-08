@@ -1,61 +1,159 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>3D Shooting Game</title>
+    <title>CS: Mirage - 3D Shooter</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <div id="gameContainer">
         <canvas id="gameCanvas"></canvas>
-        <div id="hud">
-            <div class="hud-item">
-                <span class="hud-label">Health:</span>
-                <div class="health-bar">
-                    <div id="healthBar" class="health-bar-fill"></div>
+        
+        <!-- HUD -->
+        <div id="hud" class="hidden">
+            <div class="hud-top">
+                <div class="team-badge ct-badge">CT</div>
+                <div class="round-info">
+                    <div class="round-timer" id="roundTimer">1:55</div>
+                    <div class="score">
+                        <span class="score-ct" id="scoreCT">0</span>
+                        <span class="score-sep">:</span>
+                        <span class="score-t" id="scoreT">0</span>
+                    </div>
                 </div>
-                <span id="healthText" class="hud-value">100</span>
+                <div class="team-badge t-badge">T</div>
             </div>
-            <div class="hud-item">
-                <span class="hud-label">Ammo:</span>
-                <span id="ammoText" class="hud-value">30 / 120</span>
+            
+            <div class="hud-left">
+                <div class="money-badge">$<span id="moneyText">800</span></div>
             </div>
-            <div class="hud-item">
-                <span class="hud-label">Enemies:</span>
-                <span id="enemiesText" class="hud-value">0</span>
+            
+            <div class="hud-right">
+                <div class="hp-block">
+                    <span class="hp-icon">♥</span>
+                    <span id="healthText">100</span>
+                </div>
+                <div class="armor-block">
+                    <span class="armor-icon">◆</span>
+                    <span id="armorText">0</span>
+                </div>
             </div>
-            <div class="hud-item">
-                <span class="hud-label">Wave:</span>
-                <span id="waveText" class="hud-value">1</span>
+            
+            <div class="hud-bottom-right">
+                <div class="weapon-name" id="weaponName">USP-S</div>
+                <div class="ammo-display">
+                    <span id="ammoText">12</span>
+                    <span class="ammo-sep">/</span>
+                    <span id="reserveText">24</span>
+                </div>
             </div>
-            <div class="hud-item">
-                <span class="hud-label">Score:</span>
-                <span id="scoreText" class="hud-value">0</span>
+            
+            <div class="bomb-banner hidden" id="bombBanner">
+                <div class="bomb-timer" id="bombTimerDisplay">40.0</div>
+                <div class="bomb-label">БОМБА УСТАНОВЛЕНА</div>
+            </div>
+            
+            <div class="action-prompt hidden" id="actionPrompt">
+                <kbd>E</kbd> <span id="actionText">Установить бомбу</span>
+            </div>
+            
+            <div class="progress-bar hidden" id="progressBar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            
+            <div class="killfeed" id="killFeed"></div>
+            <div class="damage-vignette" id="damageVignette"></div>
+            <div class="hitmarker hidden" id="hitmarker">✕</div>
+        </div>
+        
+        <div id="crosshair" class="hidden">
+            <div class="ch-line ch-top"></div>
+            <div class="ch-line ch-bottom"></div>
+            <div class="ch-line ch-left"></div>
+            <div class="ch-line ch-right"></div>
+            <div class="ch-dot"></div>
+        </div>
+        
+        <!-- MAIN MENU -->
+        <div id="mainMenu" class="screen">
+            <div class="menu-overlay"></div>
+            <div class="menu-panel">
+                <div class="game-logo">
+                    <span class="logo-cs">CS</span>
+                    <span class="logo-colon">:</span>
+                    <span class="logo-mirage">MIRAGE</span>
+                </div>
+                <div class="logo-subtitle">COUNTER-STRIKE STYLE 3D SHOOTER</div>
+                <div class="menu-buttons">
+                    <button class="menu-btn primary" id="playBtn">▶ НАЧАТЬ ИГРУ</button>
+                    <button class="menu-btn" id="controlsBtn">УПРАВЛЕНИЕ</button>
+                </div>
+                <div class="menu-controls hidden" id="controlsPanel">
+                    <div class="control-row"><kbd>W A S D</kbd><span>Движение</span></div>
+                    <div class="control-row"><kbd>Мышь</kbd><span>Обзор</span></div>
+                    <div class="control-row"><kbd>ЛКМ</kbd><span>Стрельба</span></div>
+                    <div class="control-row"><kbd>R</kbd><span>Перезарядка</span></div>
+                    <div class="control-row"><kbd>B</kbd><span>Магазин</span></div>
+                    <div class="control-row"><kbd>E</kbd><span>Разминировать</span></div>
+                    <div class="control-row"><kbd>Пробел</kbd><span>Прыжок</span></div>
+                </div>
             </div>
         </div>
-        <div id="crosshair"></div>
-        <div id="startScreen" class="screen">
-            <h1>3D Shooting Game</h1>
-            <p>Controls:</p>
-            <ul>
-                <li>WASD - Move</li>
-                <li>Mouse - Look around</li>
-                <li>Left Click - Shoot</li>
-                <li>R - Reload</li>
-                <li>Space - Jump</li>
-            </ul>
-            <button id="startButton">Start Game</button>
+        
+        <!-- SHOP -->
+        <div id="shopScreen" class="screen hidden">
+            <div class="shop-panel">
+                <div class="shop-header">
+                    <h2>🛒 МАГАЗИН</h2>
+                    <div class="shop-money">$<span id="shopMoney">800</span></div>
+                </div>
+                <div class="shop-tabs">
+                    <button class="shop-tab active" data-cat="pistols">Пистолеты</button>
+                    <button class="shop-tab" data-cat="rifles">Винтовки</button>
+                    <button class="shop-tab" data-cat="heavy">Тяжёлое</button>
+                    <button class="shop-tab" data-cat="gear">Снаряжение</button>
+                </div>
+                <div class="shop-grid" id="shopGrid"></div>
+                <button class="close-btn" id="closeShopBtn">ЗАКРЫТЬ (B)</button>
+            </div>
         </div>
+        
+        <!-- ROUND END -->
+        <div id="roundEndScreen" class="screen hidden">
+            <div class="roundend-panel">
+                <h1 id="roundResult">ПОБЕДА</h1>
+                <p class="round-reason" id="roundReason"></p>
+                <div class="round-stats">
+                    <div class="stat-row"><span>Награда:</span><span id="roundReward">+$3250</span></div>
+                    <div class="stat-row"><span>Убийств:</span><span id="roundKills">0</span></div>
+                </div>
+                <button class="menu-btn primary" id="nextRoundBtn">СЛЕДУЮЩИЙ РАУНД</button>
+            </div>
+        </div>
+        
+        <!-- GAME OVER -->
         <div id="gameOverScreen" class="screen hidden">
-            <h1>Game Over</h1>
-            <p>Final Score: <span id="finalScore">0</span></p>
-            <p>Wave Reached: <span id="finalWave">0</span></p>
-            <button id="restartButton">Play Again</button>
+            <div class="menu-panel">
+                <h1 class="game-over-title">ИГРА ОКОНЧЕНА</h1>
+                <p class="game-over-sub">Счёт: <span id="finalScore">0 : 0</span></p>
+                <p class="game-over-sub">Раундов: <span id="finalRounds">0</span></p>
+                <p class="game-over-sub">Убийств: <span id="finalKills">0</span></p>
+                <button class="menu-btn primary" onclick="location.reload()">В ГЛАВНОЕ МЕНЮ</button>
+            </div>
+        </div>
+        
+        <!-- PAUSE -->
+        <div id="pauseScreen" class="screen hidden">
+            <div class="menu-panel">
+                <h1>ПАУЗА</h1>
+                <button class="menu-btn primary" id="resumeBtn">ПРОДОЛЖИТЬ</button>
+                <button class="menu-btn" onclick="location.reload()">ВЫЙТИ</button>
+            </div>
         </div>
     </div>
+    
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="game.js"></script>
 </body>
 </html>
-
